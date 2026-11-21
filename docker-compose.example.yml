@@ -1,0 +1,42 @@
+services:
+  mongo1:
+    image: mongo:7.0
+    container_name: lab13-mongo1
+    hostname: mongo1
+    command: ["mongod", "--replSet", "rs0", "--keyFile", "/tmp/mongo-keyfile", "--bind_ip_all"]
+    ports:
+      - "27117:27017"
+    volumes:
+      - mongo1_data:/data/db
+      - ./keyfile:/keyfile-source:ro
+    entrypoint: ["/bin/bash", "-c", "cp /keyfile-source /tmp/mongo-keyfile && chown mongodb:mongodb /tmp/mongo-keyfile && chmod 400 /tmp/mongo-keyfile && exec docker-entrypoint.sh mongod --replSet rs0 --keyFile /tmp/mongo-keyfile --bind_ip_all"]
+
+  mongo2:
+    image: mongo:7.0
+    container_name: lab13-mongo2
+    hostname: mongo2
+    command: ["mongod", "--replSet", "rs0", "--keyFile", "/tmp/mongo-keyfile", "--bind_ip_all"]
+    ports:
+      - "27118:27017"
+    volumes:
+      - mongo2_data:/data/db
+      - ./keyfile:/keyfile-source:ro
+    entrypoint: ["/bin/bash", "-c", "cp /keyfile-source /tmp/mongo-keyfile && chown mongodb:mongodb /tmp/mongo-keyfile && chmod 400 /tmp/mongo-keyfile && exec docker-entrypoint.sh mongod --replSet rs0 --keyFile /tmp/mongo-keyfile --bind_ip_all"]
+
+  mongo3:
+    image: mongo:7.0
+    container_name: lab13-mongo3
+    hostname: mongo3
+    command: ["mongod", "--replSet", "rs0", "--keyFile", "/tmp/mongo-keyfile", "--bind_ip_all"]
+    ports:
+      - "27119:27017"
+    volumes:
+      - mongo3_data:/data/db
+      - ./keyfile:/keyfile-source:ro
+    entrypoint: ["/bin/bash", "-c", "cp /keyfile-source /tmp/mongo-keyfile && chown mongodb:mongodb /tmp/mongo-keyfile && chmod 400 /tmp/mongo-keyfile && exec docker-entrypoint.sh mongod --replSet rs0 --keyFile /tmp/mongo-keyfile --bind_ip_all"]
+
+volumes:
+  mongo1_data:
+  mongo2_data:
+  mongo3_data:
+
